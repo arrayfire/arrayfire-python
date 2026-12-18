@@ -17,7 +17,8 @@ from . import _util
 def simple_interop(verbose=False):
     if af.AF_NUMPY_FOUND:
         import numpy as np
-        n = np.random.random((5,))
+        dtype = np.float64 if af.is_dbl_supported() else np.float32
+        n = np.random.random((5,)).astype(dtype)
         a = af.to_array(n)
         n2 = np.array(a)
         assert((n == n2).all())
@@ -25,7 +26,7 @@ def simple_interop(verbose=False):
         a.to_ndarray(n2)
         assert((n == n2).all())
 
-        n = np.random.random((5, 3))
+        n = np.random.random((5, 3)).astype(dtype)
         a = af.to_array(n)
         n2 = np.array(a)
         assert((n == n2).all())
@@ -33,7 +34,7 @@ def simple_interop(verbose=False):
         a.to_ndarray(n2)
         assert((n == n2).all())
 
-        n = np.random.random((5, 3, 2))
+        n = np.random.random((5, 3, 2)).astype(dtype)
         a = af.to_array(n)
         n2 = np.array(a)
         assert((n == n2).all())
@@ -41,7 +42,7 @@ def simple_interop(verbose=False):
         a.to_ndarray(n2)
         assert((n == n2).all())
 
-        n = np.random.random((5, 3, 2, 2))
+        n = np.random.random((5, 3, 2, 2)).astype(dtype)
         a = af.to_array(n)
         n2 = np.array(a)
         assert((n == n2).all())
