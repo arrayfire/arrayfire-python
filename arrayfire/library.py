@@ -383,6 +383,7 @@ class BACKEND(_Enum):
     CPU     = _Enum_Type(1)
     CUDA    = _Enum_Type(2)
     OPENCL  = _Enum_Type(4)
+    METAL   = _Enum_Type(16)
 
 class MARKER(_Enum):
     """
@@ -643,19 +644,22 @@ class _clibrary(object):
 
         self.__clibs = {'cuda'    : None,
                         'opencl'  : None,
+                        'metal'   : None,
                         'cpu'     : None,
                         'unified' : None}
 
         self.__backend_map = {0 : 'unified',
                               1 : 'cpu'    ,
                               2 : 'cuda'   ,
-                              4 : 'opencl' }
+                              4 : 'opencl' ,
+                             16 : 'metal'  }
 
         self.__backend_name_map = {'default' : 0,
                                    'unified' : 0,
                                    'cpu'     : 1,
                                    'cuda'    : 2,
-                                   'opencl'  : 4}
+                                   'opencl'  : 4,
+                                   'metal'   : 16}
 
         # Try to pre-load forge library if it exists
         libnames = reversed(self.__libname('forge', head='', ver_major=FORGE_VER_MAJOR))
@@ -682,7 +686,7 @@ class _clibrary(object):
         dims = c_dim4(10, 10, 1, 1)
 
         # Iterate in reverse order of preference
-        for name in ('cpu', 'opencl', 'cuda', ''):
+        for name in ('cpu', 'opencl', 'metal', 'cuda', ''):
             libnames = reversed(self.__libname(name))
             for libname in libnames:
                 try:
